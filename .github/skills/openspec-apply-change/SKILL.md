@@ -64,78 +64,45 @@ Implement tasks from an OpenSpec change.
    - Remaining tasks overview
    - Dynamic instruction from CLI
 
-6. **Implement tasks (loop until done or blocked)**
+6. **Present tasks ready for implementation — do NOT implement**
 
-   For each pending task:
-   - Show which task is being worked on
-   - Make the code changes required
-   - Keep changes minimal and focused
-   - Mark task complete in the tasks file: `- [ ]` → `- [x]`
-   - Continue to next task
+   For each pending task, display it clearly with its full description and any relevant context from the spec/design files. Do **not** make any code changes, file edits, or mark any task as complete.
 
-   **Pause if:**
-   - Task is unclear → ask for clarification
-   - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
-   - User interrupts
+   Output for each task:
+   - Task number and title
+   - What needs to be done (drawn from specs/design)
+   - Which files are likely affected (based on context files)
+   - Any dependencies on other tasks
 
-7. **On completion or pause, show status**
+   Stop after presenting all tasks and wait for explicit instruction to proceed.
+
+7. **After presenting all tasks, show a preparation summary**
 
    Display:
-   - Tasks completed this session
+   - Schema being used
    - Overall progress: "N/M tasks complete"
-   - If all done: suggest archive
-   - If paused: explain why and wait for guidance
+   - Full ordered list of remaining tasks
+   - Prompt: ask the user which task(s) they want to implement, or whether to implement all
 
-**Output During Implementation**
-
-```
-## Implementing: <change-name> (schema: <schema-name>)
-
-Working on task 3/7: <task description>
-[...implementation happening...]
-✓ Task complete
-
-Working on task 4/7: <task description>
-[...implementation happening...]
-✓ Task complete
-```
-
-**Output On Completion**
+**Output Format**
 
 ```
-## Implementation Complete
+## Ready to Implement: <change-name> (schema: <schema-name>)
+**Progress:** N/M tasks complete
 
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 7/7 tasks complete ✓
+### Pending Tasks
 
-### Completed This Session
-- [x] Task 1
-- [x] Task 2
+**Task 1: <title>**
+What: <description from spec/design>
+Files affected: <list>
+Dependencies: <none or other task numbers>
+
+**Task 2: <title>**
 ...
 
-All tasks complete! Ready to archive this change.
-```
-
-**Output On Pause (Issue Encountered)**
-
-```
-## Implementation Paused
-
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 4/7 tasks complete
-
-### Issue Encountered
-<description of the issue>
-
-**Options:**
-1. <option 1>
-2. <option 2>
-3. Other approach
-
-What would you like to do?
+---
+All tasks reviewed. No changes have been made.
+Which task(s) would you like to implement? (Reply with a task number, a range, or "all")
 ```
 
 **Guardrails**

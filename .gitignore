@@ -1,0 +1,37 @@
+# Git ignore rules for gitops scripts
+# Credentials and runtime state files must never be committed
+
+# Actual credentials file (use config.env.example as the template)
+scripts/gitops/config.env
+scripts/api-management/config.env
+
+# Runtime state files created during test execution
+scripts/gitops/.feature_branch
+scripts/gitops/.pr_number
+scripts/gitops/.promotion_pr_number
+scripts/api-management/.original_description
+
+# Health monitoring runtime state files
+scripts/health-monitoring/config.env
+scripts/health-monitoring/.notification_rule_id
+scripts/health-monitoring/.original_output_config
+
+# Historical log replay runtime state files
+scripts/historical-log-replay/config.env
+scripts/historical-log-replay/.replay_source_id
+scripts/historical-log-replay/.replay_job_id
+scripts/historical-log-replay/.replay_results
+
+# Log enrichment (CMDB + threat intel) runtime state files
+scripts/log-enrichment-cmdb-threat-intel/config.env
+scripts/log-enrichment-cmdb-threat-intel/.enrichment_coverage
+
+# Log schema normalisation runtime state files
+scripts/log-schema-normalisation/config.env
+scripts/log-schema-normalisation/.poc_sources
+scripts/log-schema-normalisation/.schema_coverage
+
+# Multi-destination routing runtime state files
+scripts/multi-destination-routing/config.env
+scripts/multi-destination-routing/.ingestion_state
+scripts/multi-destination-routing/.routing_coverage
